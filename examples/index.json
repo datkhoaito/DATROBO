@@ -1,7 +1,7 @@
 {
  "items": [
-  "led-blink",
   "adc-read",
+  "led-blink",
   "serial-loop",
   "ws2812b-colors",
   "ws2812b-rainbow"
