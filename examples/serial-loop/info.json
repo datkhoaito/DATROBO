@@ -10,5 +10,6 @@
  "preview": "preview.svg",
  "project": "project.json",
  "mode": "p",
- "requires": []
+ "requires": [],
+ "level": 1
 }

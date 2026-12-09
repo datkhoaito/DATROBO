@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "LED 7 đoạn 4 số TM1637",
+  "en": "TM1637 4-digit display"
+ },
+ "description": {
+  "vi": "Hiện số, giờ (có dấu hai chấm) và vài chữ cái đơn giản trên module LED 7 đoạn 4 chữ số TM1637.",
+  "en": "Show numbers, a clock (with colon) and simple letters on a 4-digit 7-segment TM1637 module."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 1,
+ "group": "display",
+ "hardware": "TM1637",
+ "prefixes": [
+  "tm_"
+ ]
+}

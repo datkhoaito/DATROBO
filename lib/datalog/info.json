@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "Ghi dữ liệu ra file (CSV)",
+  "en": "Data logging to file (CSV)"
+ },
+ "description": {
+  "vi": "Ghi các dòng dữ liệu vào file trong bộ nhớ ESP32 (mở được bằng Excel), đọc lại và xoá file.",
+  "en": "Write data rows to a file in ESP32 flash (opens in Excel), read it back and delete it."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 2,
+ "group": "advanced",
+ "hardware": "Bộ nhớ flash ESP32",
+ "prefixes": [
+  "log_"
+ ]
+}

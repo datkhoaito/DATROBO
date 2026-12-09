@@ -1,0 +1,81 @@
+{
+ "version": 2,
+ "name": "ESP-NOW: board nhận",
+ "blocks": {
+  "blocks": {
+   "languageVersion": 0,
+   "blocks": [
+    {
+     "type": "esp32_program",
+     "id": "esp32_program_94",
+     "x": 35,
+     "y": 35,
+     "inputs": {
+      "SETUP": {
+       "block": {
+        "type": "now_init",
+        "id": "now_init_90",
+        "fields": {
+         "CH": 1
+        },
+        "next": {
+         "block": {
+          "type": "now_on_recv",
+          "id": "now_on_recv_89",
+          "inputs": {
+           "DO": {
+            "block": {
+             "type": "serial_println",
+             "id": "serial_println_88",
+             "inputs": {
+              "V": {
+               "block": {
+                "type": "now_msg",
+                "id": "now_msg_87"
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "LOOP": {
+       "block": {
+        "type": "now_check",
+        "id": "now_check_91",
+        "next": {
+         "block": {
+          "type": "dev_delay_ms",
+          "id": "dev_delay_ms_93",
+          "inputs": {
+           "MS": {
+            "shadow": {
+             "type": "math_number",
+             "id": "s92",
+             "fields": {
+              "NUM": 50
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dash": [],
+ "iot": [],
+ "libs": [],
+ "py": "",
+ "manual": false,
+ "settings": {
+  "iot": {}
+ }
+}

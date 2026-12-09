@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "Nhiệt độ - độ ẩm DHT",
+  "en": "DHT temperature & humidity"
+ },
+ "description": {
+  "vi": "Đọc nhiệt độ (°C) và độ ẩm (%) từ cảm biến DHT11 hoặc DHT22.",
+  "en": "Read temperature (°C) and humidity (%) from a DHT11 or DHT22 sensor."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 1,
+ "group": "sensor",
+ "hardware": "DHT11 / DHT22",
+ "prefixes": [
+  "dht_"
+ ]
+}

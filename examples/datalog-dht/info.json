@@ -1,0 +1,18 @@
+{
+ "name": {
+  "vi": "Ghi nhiệt độ - độ ẩm ra file CSV",
+  "en": "Log temperature and humidity to CSV"
+ },
+ "description": {
+  "vi": "Mỗi 5 giây ghi một dòng: thời gian (ms), nhiệt độ, độ ẩm vào data.csv trong bộ nhớ ESP32.",
+  "en": "Every 5 s write one row: time (ms), temperature, humidity into data.csv in ESP32 flash."
+ },
+ "preview": "preview.svg",
+ "project": "project.json",
+ "mode": "b",
+ "requires": [
+  "datalog",
+  "dht"
+ ],
+ "level": 2
+}

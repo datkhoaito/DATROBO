@@ -1,0 +1,17 @@
+{
+ "name": {
+  "vi": "ESP-NOW: board nhận",
+  "en": "ESP-NOW: receiver board"
+ },
+ "description": {
+  "vi": "In ra Serial mọi tin nhắn ESP-NOW nhận được. Dùng cùng kênh với board gửi.",
+  "en": "Print every ESP-NOW message received to Serial. Use the same channel as the sender."
+ },
+ "preview": "preview.svg",
+ "project": "project.json",
+ "mode": "b",
+ "requires": [
+  "espnow"
+ ],
+ "level": 2
+}

@@ -1,0 +1,83 @@
+{
+ "version": 2,
+ "name": "Chạy chữ trên ma trận LED",
+ "blocks": {
+  "blocks": {
+   "languageVersion": 0,
+   "blocks": [
+    {
+     "type": "esp32_program",
+     "id": "esp32_program_54",
+     "x": 35,
+     "y": 35,
+     "inputs": {
+      "SETUP": {
+       "block": {
+        "type": "mx_init",
+        "id": "mx_init_48",
+        "fields": {
+         "DIN": 23,
+         "CLK": 18,
+         "CS": 5,
+         "N": 1,
+         "FLIP": "0"
+        },
+        "next": {
+         "block": {
+          "type": "mx_bright",
+          "id": "mx_bright_50",
+          "inputs": {
+           "V": {
+            "shadow": {
+             "type": "math_number",
+             "id": "s49",
+             "fields": {
+              "NUM": 4
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "LOOP": {
+       "block": {
+        "type": "mx_scroll",
+        "id": "mx_scroll_53",
+        "inputs": {
+         "T": {
+          "shadow": {
+           "type": "text",
+           "id": "s51",
+           "fields": {
+            "TEXT": "DAT ROBO"
+           }
+          }
+         },
+         "MS": {
+          "shadow": {
+           "type": "math_number",
+           "id": "s52",
+           "fields": {
+            "NUM": 60
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dash": [],
+ "iot": [],
+ "libs": [],
+ "py": "",
+ "manual": false,
+ "settings": {
+  "iot": {}
+ }
+}

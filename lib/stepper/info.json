@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "Động cơ bước 28BYJ-48",
+  "en": "28BYJ-48 stepper motor"
+ },
+ "description": {
+  "vi": "Quay động cơ bước 28BYJ-48 (mạch ULN2003) theo số bước hoặc số độ, chiều thuận hoặc nghịch.",
+  "en": "Turn a 28BYJ-48 stepper motor (ULN2003 driver) by steps or degrees, forwards or backwards."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 2,
+ "group": "advanced",
+ "hardware": "28BYJ-48 + ULN2003",
+ "prefixes": [
+  "stp_"
+ ]
+}

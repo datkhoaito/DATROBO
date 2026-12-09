@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "Siêu âm HC-SR04",
+  "en": "HC-SR04 ultrasonic"
+ },
+ "description": {
+  "vi": "Đo khoảng cách bằng cảm biến siêu âm HC-SR04: ra số cm, hoặc kiểm tra vật có ở gần không.",
+  "en": "Measure distance with an HC-SR04 ultrasonic sensor: get centimetres or test if an object is near."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 1,
+ "group": "sensor",
+ "hardware": "HC-SR04",
+ "prefixes": [
+  "sr04_"
+ ]
+}

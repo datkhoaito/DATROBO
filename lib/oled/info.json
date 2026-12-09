@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "Màn hình OLED SSD1306",
+  "en": "SSD1306 OLED display"
+ },
+ "description": {
+  "vi": "Hiển thị chữ, điểm, đường thẳng, hình chữ nhật, hình tròn trên màn hình OLED 128x64 hoặc 128x32 (I2C). Chữ tiếng Việt được đổi sang không dấu.",
+  "en": "Show text, pixels, lines, rectangles and circles on a 128x64 or 128x32 I2C OLED. Vietnamese text is shown without accents."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 1,
+ "group": "display",
+ "hardware": "SSD1306 OLED (I2C)",
+ "prefixes": [
+  "oled_"
+ ]
+}

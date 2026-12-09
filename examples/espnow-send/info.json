@@ -1,0 +1,17 @@
+{
+ "name": {
+  "vi": "ESP-NOW: board gửi",
+  "en": "ESP-NOW: sender board"
+ },
+ "description": {
+  "vi": "Gửi lời chào cho mọi ESP32 ở gần mỗi giây (địa chỉ ff:ff:ff:ff:ff:ff). Nạp ví dụ \"board nhận\" vào board còn lại.",
+  "en": "Send a greeting to every ESP32 nearby each second (address ff:ff:ff:ff:ff:ff). Load the \"receiver board\" example onto the other board."
+ },
+ "preview": "preview.svg",
+ "project": "project.json",
+ "mode": "b",
+ "requires": [
+  "espnow"
+ ],
+ "level": 2
+}

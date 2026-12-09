@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "Giờ Internet, web và JSON",
+  "en": "Internet time, web & JSON"
+ },
+ "description": {
+  "vi": "Lấy giờ chuẩn từ Internet (NTP), tải nội dung trang web / API và đọc giá trị trong dữ liệu JSON. Cần WiFi (thư viện IoT).",
+  "en": "Get accurate time from the Internet (NTP), download web pages / APIs and read values from JSON. Needs WiFi (IoT library)."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 2,
+ "group": "advanced",
+ "hardware": "ESP32 + WiFi",
+ "prefixes": [
+  "net_"
+ ]
+}

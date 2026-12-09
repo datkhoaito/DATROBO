@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "Màn hình LCD 1602 / 2004 (I2C)",
+  "en": "LCD 1602 / 2004 (I2C)"
+ },
+ "description": {
+  "vi": "Hiển thị chữ trên LCD ký tự 16x2 hoặc 20x4 qua mạch I2C (PCF8574). Chữ tiếng Việt được đổi sang không dấu.",
+  "en": "Show text on a 16x2 or 20x4 character LCD through an I2C backpack (PCF8574). Vietnamese text is shown without accents."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 1,
+ "group": "display",
+ "hardware": "LCD1602/2004 + PCF8574",
+ "prefixes": [
+  "lcd_"
+ ]
+}

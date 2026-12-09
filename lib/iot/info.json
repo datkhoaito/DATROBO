@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "IoT: WiFi, MQTT, Firebase",
+  "en": "IoT: WiFi, MQTT, Firebase"
+ },
+ "description": {
+  "vi": "Kết nối WiFi, gửi/nhận tin nhắn MQTT và ghi/đọc dữ liệu Firebase Realtime Database để đưa dữ liệu lên Internet và điều khiển từ xa.",
+  "en": "Connect to WiFi, send/receive MQTT messages and read/write Firebase Realtime Database to put data online and control remotely."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 2,
+ "group": "iot",
+ "hardware": "ESP32 + WiFi",
+ "prefixes": [
+  "iot_"
+ ]
+}

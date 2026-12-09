@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "Đồng hồ thực DS3231",
+  "en": "DS3231 real-time clock"
+ },
+ "description": {
+  "vi": "Giữ giờ và ngày khi mất điện: đặt giờ, đọc năm - tháng - ngày - giờ - phút - giây.",
+  "en": "Keep time and date without power: set the time and read year, month, day, hour, minute, second."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 2,
+ "group": "sensor",
+ "hardware": "DS3231 (I2C)",
+ "prefixes": [
+  "rtc_"
+ ]
+}

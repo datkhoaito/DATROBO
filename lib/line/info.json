@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "Dò line (robot)",
+  "en": "Line sensor (robot)"
+ },
+ "description": {
+  "vi": "Đọc cảm biến hồng ngoại dò vạch đen: từng mắt hoặc độ lệch của cả 3 mắt trái - giữa - phải.",
+  "en": "Read infrared line sensors: a single sensor or the offset of a left - centre - right set of three."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 1,
+ "group": "sensor",
+ "hardware": "TCRT5000 / module dò line",
+ "prefixes": [
+  "line_"
+ ]
+}

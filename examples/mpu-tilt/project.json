@@ -1,0 +1,71 @@
+{
+ "version": 2,
+ "name": "Đọc góc nghiêng MPU6050",
+ "blocks": {
+  "blocks": {
+   "languageVersion": 0,
+   "blocks": [
+    {
+     "type": "esp32_program",
+     "id": "esp32_program_60",
+     "x": 35,
+     "y": 35,
+     "inputs": {
+      "SETUP": {
+       "block": {
+        "type": "mpu_init",
+        "id": "mpu_init_55",
+        "fields": {
+         "SDA": 21,
+         "SCL": 22
+        }
+       }
+      },
+      "LOOP": {
+       "block": {
+        "type": "serial_println",
+        "id": "serial_println_57",
+        "inputs": {
+         "V": {
+          "block": {
+           "type": "mpu_angle",
+           "id": "mpu_angle_56",
+           "fields": {
+            "K": "0"
+           }
+          }
+         }
+        },
+        "next": {
+         "block": {
+          "type": "dev_delay_ms",
+          "id": "dev_delay_ms_59",
+          "inputs": {
+           "MS": {
+            "shadow": {
+             "type": "math_number",
+             "id": "s58",
+             "fields": {
+              "NUM": 200
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dash": [],
+ "iot": [],
+ "libs": [],
+ "py": "",
+ "manual": false,
+ "settings": {
+  "iot": {}
+ }
+}

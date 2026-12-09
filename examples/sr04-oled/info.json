@@ -1,0 +1,18 @@
+{
+ "name": {
+  "vi": "Đo khoảng cách hiện lên OLED",
+  "en": "Distance on the OLED"
+ },
+ "description": {
+  "vi": "Cảm biến siêu âm đo khoảng cách (TRIG GPIO 5, ECHO GPIO 18) và hiện số cm trên màn hình OLED.",
+  "en": "The ultrasonic sensor (TRIG GPIO 5, ECHO GPIO 18) measures distance and the OLED shows the value in cm."
+ },
+ "preview": "preview.svg",
+ "project": "project.json",
+ "mode": "b",
+ "requires": [
+  "hcsr04",
+  "oled"
+ ],
+ "level": 1
+}

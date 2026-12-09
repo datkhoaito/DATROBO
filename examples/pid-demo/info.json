@@ -1,0 +1,17 @@
+{
+ "name": {
+  "vi": "PID giữ giá trị ở 50",
+  "en": "PID holding a value at 50"
+ },
+ "description": {
+  "vi": "Mô phỏng một hệ thống đơn giản: bộ PID đẩy giá trị v dần về mục tiêu 50. Mở Serial Plotter hoặc cửa sổ Serial để xem số.",
+  "en": "Simulates a simple system: the PID pushes v towards the target 50. Watch the numbers in the Serial window."
+ },
+ "preview": "preview.svg",
+ "project": "project.json",
+ "mode": "b",
+ "requires": [
+  "pid"
+ ],
+ "level": 2
+}

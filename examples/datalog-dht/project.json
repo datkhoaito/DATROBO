@@ -1,0 +1,87 @@
+{
+ "version": 2,
+ "name": "Ghi nhiệt độ - độ ẩm ra file CSV",
+ "blocks": {
+  "blocks": {
+   "languageVersion": 0,
+   "blocks": [
+    {
+     "type": "esp32_program",
+     "id": "esp32_program_102",
+     "x": 35,
+     "y": 35,
+     "inputs": {
+      "LOOP": {
+       "block": {
+        "type": "log_row3",
+        "id": "log_row3_99",
+        "inputs": {
+         "F": {
+          "shadow": {
+           "type": "text",
+           "id": "s95",
+           "fields": {
+            "TEXT": "data.csv"
+           }
+          }
+         },
+         "A": {
+          "block": {
+           "type": "dev_ticks",
+           "id": "dev_ticks_96"
+          }
+         },
+         "B": {
+          "block": {
+           "type": "dht_temp",
+           "id": "dht_temp_97",
+           "fields": {
+            "PIN": 4,
+            "KIND": "11"
+           }
+          }
+         },
+         "C": {
+          "block": {
+           "type": "dht_hum",
+           "id": "dht_hum_98",
+           "fields": {
+            "PIN": 4,
+            "KIND": "11"
+           }
+          }
+         }
+        },
+        "next": {
+         "block": {
+          "type": "esp32_delay",
+          "id": "esp32_delay_101",
+          "inputs": {
+           "SEC": {
+            "shadow": {
+             "type": "math_number",
+             "id": "s100",
+             "fields": {
+              "NUM": 5
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dash": [],
+ "iot": [],
+ "libs": [],
+ "py": "",
+ "manual": false,
+ "settings": {
+  "iot": {}
+ }
+}

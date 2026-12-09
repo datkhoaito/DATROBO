@@ -51,6 +51,7 @@ async function applySnapshot(d,label,raw){let ok=true;
  try{restoring=true;if(Array.isArray(d.libs)){const inc=d.libs.filter(l=>l&&typeof l.code==='string'),fresh=libsToConfirm(inc);let okLibs=true;
    if(fresh.length&&!await confirmLibs(fresh,label)){okLibs=false;await keepUnconfirmed(raw||JSON.stringify(d))}
    if(okLibs){LIBS=[...LIBS.filter(l=>!inc.some(x=>x.name===l.name)),...inc];saveLibs();applyLibs()}}
+  await ensureCatalogLibs(d.blocks);
   Blockly.serialization.workspaces.load(d.blocks,ws);migrateProgramLog();W=Array.isArray(d.dash)?d.dash:[];IW=Array.isArray(d.iot)?d.iot:[];
   wid=Math.max(0,...W.map(w=>parseInt(String(w.id||'w0').slice(1),10)||0));iwid=Math.max(0,...IW.map(w=>parseInt(String(w.id||'i0').slice(1),10)||0));
   if(d.mas&&typeof d.mas==='object')Object.assign(MAS,d.mas);if(d.settings&&d.settings.iot)IC={...IC,...d.settings.iot};

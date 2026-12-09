@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "Gia tốc - góc nghiêng MPU6050",
+  "en": "MPU6050 motion"
+ },
+ "description": {
+  "vi": "Đọc gia tốc, tốc độ quay và góc nghiêng từ cảm biến chuyển động MPU6050 (I2C).",
+  "en": "Read acceleration, rotation rate and tilt angle from the MPU6050 motion sensor (I2C)."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 2,
+ "group": "sensor",
+ "hardware": "MPU6050 (I2C)",
+ "prefixes": [
+  "mpu_"
+ ]
+}

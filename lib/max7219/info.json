@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "Ma trận LED 8x8 MAX7219",
+  "en": "MAX7219 8x8 LED matrix"
+ },
+ "description": {
+  "vi": "Vẽ điểm, hiện chữ và chạy chữ trên một hoặc nhiều module ma trận LED 8x8 nối tiếp (MAX7219).",
+  "en": "Draw pixels, show text and scroll text on one or several chained 8x8 MAX7219 LED matrix modules."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 1,
+ "group": "display",
+ "hardware": "MAX7219 8x8",
+ "prefixes": [
+  "mx_"
+ ]
+}

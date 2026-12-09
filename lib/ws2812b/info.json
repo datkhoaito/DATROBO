@@ -1,8 +1,20 @@
 {
- "name": {"vi": "LED RGB WS2812B", "en": "WS2812B RGB LED"},
- "description": {"vi": "Điều khiển dải LED RGB WS2812B (NeoPixel): đặt màu từng LED, tô cả dải, độ sáng, hiệu ứng cầu vồng.", "en": "Drive WS2812B (NeoPixel) RGB LED strips: per-LED colour, fill, brightness and a rainbow effect."},
+ "name": {
+  "vi": "LED RGB WS2812B",
+  "en": "WS2812B RGB LED"
+ },
+ "description": {
+  "vi": "Điều khiển dải LED RGB WS2812B (NeoPixel): đặt màu từng LED, tô cả dải, độ sáng, hiệu ứng cầu vồng.",
+  "en": "Drive WS2812B (NeoPixel) RGB LED strips: per-LED colour, fill, brightness and a rainbow effect."
+ },
  "version": "1.0.0",
  "author": "DAT ROBO",
  "preview": "preview.svg",
- "lib": "lib.js"
+ "lib": "lib.js",
+ "level": 1,
+ "group": "display",
+ "hardware": "WS2812B / NeoPixel",
+ "prefixes": [
+  "ws_"
+ ]
 }

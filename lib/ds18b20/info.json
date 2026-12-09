@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "Nhiệt độ DS18B20",
+  "en": "DS18B20 temperature"
+ },
+ "description": {
+  "vi": "Đọc nhiệt độ chính xác từ cảm biến chống nước DS18B20 (giao tiếp OneWire).",
+  "en": "Read precise temperature from a waterproof DS18B20 (OneWire)."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 2,
+ "group": "sensor",
+ "hardware": "DS18B20",
+ "prefixes": [
+  "ds18_"
+ ]
+}

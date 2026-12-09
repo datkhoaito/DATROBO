@@ -12,5 +12,6 @@
  "mode": "b",
  "requires": [
   "ws2812b"
- ]
+ ],
+ "level": 1
 }

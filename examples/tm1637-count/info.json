@@ -1,0 +1,17 @@
+{
+ "name": {
+  "vi": "Đếm giây trên LED 7 đoạn",
+  "en": "Second counter on a 7-segment display"
+ },
+ "description": {
+  "vi": "Module TM1637 (CLK GPIO 18, DIO GPIO 19) đếm 0, 1, 2... mỗi giây bằng một biến.",
+  "en": "A TM1637 module (CLK GPIO 18, DIO GPIO 19) counts 0, 1, 2... every second using a variable."
+ },
+ "preview": "preview.svg",
+ "project": "project.json",
+ "mode": "b",
+ "requires": [
+  "tm1637"
+ ],
+ "level": 1
+}

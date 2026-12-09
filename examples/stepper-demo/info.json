@@ -1,0 +1,17 @@
+{
+ "name": {
+  "vi": "Động cơ bước quay qua lại",
+  "en": "Stepper swinging back and forth"
+ },
+ "description": {
+  "vi": "Động cơ 28BYJ-48 (IN1-IN4 = GPIO 14, 27, 26, 25) quay 90 độ rồi quay ngược lại, lặp mãi.",
+  "en": "A 28BYJ-48 motor (IN1-IN4 = GPIO 14, 27, 26, 25) turns 90 degrees then back, forever."
+ },
+ "preview": "preview.svg",
+ "project": "project.json",
+ "mode": "b",
+ "requires": [
+  "stepper"
+ ],
+ "level": 2
+}

@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "Ánh sáng BH1750",
+  "en": "BH1750 light"
+ },
+ "description": {
+  "vi": "Đo cường độ ánh sáng (lux) bằng cảm biến I2C BH1750.",
+  "en": "Measure light intensity (lux) with the BH1750 I2C sensor."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 2,
+ "group": "sensor",
+ "hardware": "BH1750 (I2C)",
+ "prefixes": [
+  "bh_"
+ ]
+}

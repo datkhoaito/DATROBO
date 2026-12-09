@@ -1,0 +1,17 @@
+{
+ "name": {
+  "vi": "Gửi số đếm lên MQTT",
+  "en": "Send a counter over MQTT"
+ },
+ "description": {
+  "vi": "Kết nối WiFi và máy chủ MQTT công cộng, cứ 5 giây gửi một số đếm lên chủ đề datrobo/dem. Sửa tên và mật khẩu WiFi trước khi chạy.",
+  "en": "Connect to WiFi and a public MQTT broker and publish a counter to the topic datrobo/dem every 5 s. Edit the WiFi name and password first."
+ },
+ "preview": "preview.svg",
+ "project": "project.json",
+ "mode": "b",
+ "requires": [
+  "iot"
+ ],
+ "level": 2
+}

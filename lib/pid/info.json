@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "Điều khiển PID",
+  "en": "PID controller"
+ },
+ "description": {
+  "vi": "Bộ điều khiển PID (tỉ lệ - tích phân - vi phân) để giữ tốc độ, nhiệt độ hoặc bám line mượt hơn. Mỗi bộ có một tên riêng.",
+  "en": "PID controller (proportional - integral - derivative) for steadier speed, temperature or smoother line following. Each controller has its own name."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 2,
+ "group": "advanced",
+ "hardware": "Không cần phần cứng",
+ "prefixes": [
+  "pid_"
+ ]
+}

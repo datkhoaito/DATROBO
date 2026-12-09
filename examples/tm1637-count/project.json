@@ -1,0 +1,145 @@
+{
+ "version": 2,
+ "name": "Đếm giây trên LED 7 đoạn",
+ "blocks": {
+  "blocks": {
+   "languageVersion": 0,
+   "blocks": [
+    {
+     "type": "esp32_program",
+     "id": "esp32_program_47",
+     "x": 35,
+     "y": 35,
+     "inputs": {
+      "SETUP": {
+       "block": {
+        "type": "tm_init",
+        "id": "tm_init_36",
+        "fields": {
+         "CLK": 18,
+         "DIO": 19
+        },
+        "next": {
+         "block": {
+          "type": "variables_set",
+          "id": "variables_set_38",
+          "fields": {
+           "VAR": {
+            "id": "var_dem"
+           }
+          },
+          "inputs": {
+           "VALUE": {
+            "shadow": {
+             "type": "math_number",
+             "id": "s37",
+             "fields": {
+              "NUM": 0
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "LOOP": {
+       "block": {
+        "type": "tm_number",
+        "id": "tm_number_40",
+        "inputs": {
+         "N": {
+          "block": {
+           "type": "variables_get",
+           "id": "variables_get_39",
+           "fields": {
+            "VAR": {
+             "id": "var_dem"
+            }
+           }
+          }
+         }
+        },
+        "next": {
+         "block": {
+          "type": "variables_set",
+          "id": "variables_set_44",
+          "fields": {
+           "VAR": {
+            "id": "var_dem"
+           }
+          },
+          "inputs": {
+           "VALUE": {
+            "block": {
+             "type": "math_arithmetic",
+             "id": "math_arithmetic_43",
+             "fields": {
+              "OP": "ADD"
+             },
+             "inputs": {
+              "A": {
+               "block": {
+                "type": "variables_get",
+                "id": "variables_get_41",
+                "fields": {
+                 "VAR": {
+                  "id": "var_dem"
+                 }
+                }
+               }
+              },
+              "B": {
+               "shadow": {
+                "type": "math_number",
+                "id": "s42",
+                "fields": {
+                 "NUM": 1
+                }
+               }
+              }
+             }
+            }
+           }
+          },
+          "next": {
+           "block": {
+            "type": "dev_delay_ms",
+            "id": "dev_delay_ms_46",
+            "inputs": {
+             "MS": {
+              "shadow": {
+               "type": "math_number",
+               "id": "s45",
+               "fields": {
+                "NUM": 1000
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "variables": [
+   {
+    "name": "dem",
+    "id": "var_dem"
+   }
+  ]
+ },
+ "dash": [],
+ "iot": [],
+ "libs": [],
+ "py": "",
+ "manual": false,
+ "settings": {
+  "iot": {}
+ }
+}

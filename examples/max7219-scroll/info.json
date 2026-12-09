@@ -1,0 +1,17 @@
+{
+ "name": {
+  "vi": "Chạy chữ trên ma trận LED",
+  "en": "Scrolling text on an LED matrix"
+ },
+ "description": {
+  "vi": "Ma trận LED 8x8 MAX7219 (DIN 23, CLK 18, CS 5) chạy dòng chữ DAT ROBO. Nếu chữ bị ngược, đổi hướng sang lật ngang.",
+  "en": "An 8x8 MAX7219 matrix (DIN 23, CLK 18, CS 5) scrolls DAT ROBO. If it looks mirrored, set the orientation to mirrored."
+ },
+ "preview": "preview.svg",
+ "project": "project.json",
+ "mode": "b",
+ "requires": [
+  "max7219"
+ ],
+ "level": 1
+}

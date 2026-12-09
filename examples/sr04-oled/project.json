@@ -1,0 +1,138 @@
+{
+ "version": 2,
+ "name": "Đo khoảng cách hiện lên OLED",
+ "blocks": {
+  "blocks": {
+   "languageVersion": 0,
+   "blocks": [
+    {
+     "type": "esp32_program",
+     "id": "esp32_program_14",
+     "x": 35,
+     "y": 35,
+     "inputs": {
+      "SETUP": {
+       "block": {
+        "type": "oled_init",
+        "id": "oled_init_1",
+        "fields": {
+         "SDA": 21,
+         "SCL": 22,
+         "H": "64"
+        }
+       }
+      },
+      "LOOP": {
+       "block": {
+        "type": "oled_clear",
+        "id": "oled_clear_2",
+        "next": {
+         "block": {
+          "type": "oled_text",
+          "id": "oled_text_6",
+          "inputs": {
+           "T": {
+            "shadow": {
+             "type": "text",
+             "id": "s3",
+             "fields": {
+              "TEXT": "Khoang cach"
+             }
+            }
+           },
+           "X": {
+            "shadow": {
+             "type": "math_number",
+             "id": "s4",
+             "fields": {
+              "NUM": 0
+             }
+            }
+           },
+           "Y": {
+            "shadow": {
+             "type": "math_number",
+             "id": "s5",
+             "fields": {
+              "NUM": 0
+             }
+            }
+           }
+          },
+          "next": {
+           "block": {
+            "type": "oled_text",
+            "id": "oled_text_10",
+            "inputs": {
+             "T": {
+              "block": {
+               "type": "sr04_cm",
+               "id": "sr04_cm_7",
+               "fields": {
+                "TRIG": 5,
+                "ECHO": 18
+               }
+              }
+             },
+             "X": {
+              "shadow": {
+               "type": "math_number",
+               "id": "s8",
+               "fields": {
+                "NUM": 0
+               }
+              }
+             },
+             "Y": {
+              "shadow": {
+               "type": "math_number",
+               "id": "s9",
+               "fields": {
+                "NUM": 20
+               }
+              }
+             }
+            },
+            "next": {
+             "block": {
+              "type": "oled_show",
+              "id": "oled_show_11",
+              "next": {
+               "block": {
+                "type": "dev_delay_ms",
+                "id": "dev_delay_ms_13",
+                "inputs": {
+                 "MS": {
+                  "shadow": {
+                   "type": "math_number",
+                   "id": "s12",
+                   "fields": {
+                    "NUM": 200
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "dash": [],
+ "iot": [],
+ "libs": [],
+ "py": "",
+ "manual": false,
+ "settings": {
+  "iot": {}
+ }
+}

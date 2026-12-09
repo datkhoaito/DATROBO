@@ -1,0 +1,277 @@
+{
+ "version": 2,
+ "name": "PID giữ giá trị ở 50",
+ "blocks": {
+  "blocks": {
+   "languageVersion": 0,
+   "blocks": [
+    {
+     "type": "esp32_program",
+     "id": "esp32_program_127",
+     "x": 35,
+     "y": 35,
+     "inputs": {
+      "SETUP": {
+       "block": {
+        "type": "pid_new",
+        "id": "pid_new_107",
+        "inputs": {
+         "NAME": {
+          "shadow": {
+           "type": "text",
+           "id": "s103",
+           "fields": {
+            "TEXT": "a"
+           }
+          }
+         },
+         "KP": {
+          "shadow": {
+           "type": "math_number",
+           "id": "s104",
+           "fields": {
+            "NUM": 0.8
+           }
+          }
+         },
+         "KI": {
+          "shadow": {
+           "type": "math_number",
+           "id": "s105",
+           "fields": {
+            "NUM": 0.2
+           }
+          }
+         },
+         "KD": {
+          "shadow": {
+           "type": "math_number",
+           "id": "s106",
+           "fields": {
+            "NUM": 0.05
+           }
+          }
+         }
+        },
+        "next": {
+         "block": {
+          "type": "variables_set",
+          "id": "variables_set_109",
+          "fields": {
+           "VAR": {
+            "id": "var_v"
+           }
+          },
+          "inputs": {
+           "VALUE": {
+            "shadow": {
+             "type": "math_number",
+             "id": "s108",
+             "fields": {
+              "NUM": 0
+             }
+            }
+           }
+          },
+          "next": {
+           "block": {
+            "type": "variables_set",
+            "id": "variables_set_111",
+            "fields": {
+             "VAR": {
+              "id": "var_u"
+             }
+            },
+            "inputs": {
+             "VALUE": {
+              "shadow": {
+               "type": "math_number",
+               "id": "s110",
+               "fields": {
+                "NUM": 0
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      },
+      "LOOP": {
+       "block": {
+        "type": "variables_set",
+        "id": "variables_set_116",
+        "fields": {
+         "VAR": {
+          "id": "var_u"
+         }
+        },
+        "inputs": {
+         "VALUE": {
+          "block": {
+           "type": "pid_run",
+           "id": "pid_run_115",
+           "inputs": {
+            "NAME": {
+             "shadow": {
+              "type": "text",
+              "id": "s112",
+              "fields": {
+               "TEXT": "a"
+              }
+             }
+            },
+            "T": {
+             "shadow": {
+              "type": "math_number",
+              "id": "s113",
+              "fields": {
+               "NUM": 50
+              }
+             }
+            },
+            "V": {
+             "block": {
+              "type": "variables_get",
+              "id": "variables_get_114",
+              "fields": {
+               "VAR": {
+                "id": "var_v"
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        },
+        "next": {
+         "block": {
+          "type": "variables_set",
+          "id": "variables_set_122",
+          "fields": {
+           "VAR": {
+            "id": "var_v"
+           }
+          },
+          "inputs": {
+           "VALUE": {
+            "block": {
+             "type": "math_arithmetic",
+             "id": "math_arithmetic_121",
+             "fields": {
+              "OP": "ADD"
+             },
+             "inputs": {
+              "A": {
+               "block": {
+                "type": "variables_get",
+                "id": "variables_get_117",
+                "fields": {
+                 "VAR": {
+                  "id": "var_v"
+                 }
+                }
+               }
+              },
+              "B": {
+               "block": {
+                "type": "math_arithmetic",
+                "id": "math_arithmetic_120",
+                "fields": {
+                 "OP": "MULTIPLY"
+                },
+                "inputs": {
+                 "A": {
+                  "block": {
+                   "type": "variables_get",
+                   "id": "variables_get_118",
+                   "fields": {
+                    "VAR": {
+                     "id": "var_u"
+                    }
+                   }
+                  }
+                 },
+                 "B": {
+                  "shadow": {
+                   "type": "math_number",
+                   "id": "s119",
+                   "fields": {
+                    "NUM": 0.1
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          },
+          "next": {
+           "block": {
+            "type": "serial_println",
+            "id": "serial_println_124",
+            "inputs": {
+             "V": {
+              "block": {
+               "type": "variables_get",
+               "id": "variables_get_123",
+               "fields": {
+                "VAR": {
+                 "id": "var_v"
+                }
+               }
+              }
+             }
+            },
+            "next": {
+             "block": {
+              "type": "dev_delay_ms",
+              "id": "dev_delay_ms_126",
+              "inputs": {
+               "MS": {
+                "shadow": {
+                 "type": "math_number",
+                 "id": "s125",
+                 "fields": {
+                  "NUM": 100
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  "variables": [
+   {
+    "name": "v",
+    "id": "var_v"
+   },
+   {
+    "name": "u",
+    "id": "var_u"
+   }
+  ]
+ },
+ "dash": [],
+ "iot": [],
+ "libs": [],
+ "py": "",
+ "manual": false,
+ "settings": {
+  "iot": {}
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "name": {
+  "vi": "ESP-NOW (ESP32 nói chuyện với nhau)",
+  "en": "ESP-NOW (ESP32 to ESP32)"
+ },
+ "description": {
+  "vi": "Gửi và nhận tin nhắn giữa các board ESP32 không cần router WiFi: làm tay cầm điều khiển robot, nhóm cảm biến không dây.",
+  "en": "Send and receive messages between ESP32 boards without a WiFi router: wireless controllers for robots, sensor groups."
+ },
+ "version": "1.0.0",
+ "author": "DAT ROBO",
+ "preview": "preview.svg",
+ "lib": "lib.js",
+ "level": 2,
+ "group": "advanced",
+ "hardware": "ESP32 (2 board trở lên)",
+ "prefixes": [
+  "now_"
+ ]
+}

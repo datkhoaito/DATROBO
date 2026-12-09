@@ -1,0 +1,18 @@
+{
+ "name": {
+  "vi": "Nhiệt độ và độ ẩm trên LCD",
+  "en": "Temperature and humidity on the LCD"
+ },
+ "description": {
+  "vi": "Đọc DHT11 ở GPIO 4 và hiện nhiệt độ, độ ẩm trên LCD 16x2 (I2C địa chỉ 0x27), cập nhật mỗi 2 giây.",
+  "en": "Read a DHT11 on GPIO 4 and show temperature and humidity on a 16x2 I2C LCD (address 0x27), refreshed every 2 s."
+ },
+ "preview": "preview.svg",
+ "project": "project.json",
+ "mode": "b",
+ "requires": [
+  "dht",
+  "lcd1602"
+ ],
+ "level": 1
+}
