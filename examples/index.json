@@ -1,9 +1,7 @@
 {
  "items": [
-  "adc-read",
-  "dht-lcd",
   "led-blink",
-  "max7219-scroll",
+  "adc-read",
   "serial-loop",
   "sr04-oled",
   "tm1637-count",
