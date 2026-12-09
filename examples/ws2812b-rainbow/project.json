@@ -1,0 +1,138 @@
+{
+ "version": 2,
+ "name": "WS2812B cầu vồng",
+ "blocks": {
+  "languageVersion": 0,
+  "blocks": [
+   {
+    "type": "esp32_program",
+    "id": "esp32_program_46",
+    "x": 35,
+    "y": 35,
+    "inputs": {
+     "SETUP": {
+      "block": {
+       "type": "ws_init",
+       "id": "ws_init_39",
+       "fields": {
+        "PIN": 5,
+        "N": 8
+       },
+       "next": {
+        "block": {
+         "type": "ws_brightness",
+         "id": "ws_brightness_41",
+         "inputs": {
+          "V": {
+           "shadow": {
+            "type": "math_number",
+            "id": "s40",
+            "fields": {
+             "NUM": 30
+            }
+           }
+          }
+         },
+         "next": {
+          "block": {
+           "type": "variables_set",
+           "id": "variables_set_36",
+           "fields": {
+            "VAR": {
+             "id": "var_buoc"
+            }
+           },
+           "inputs": {
+            "VALUE": {
+             "shadow": {
+              "type": "math_number",
+              "id": "s35",
+              "fields": {
+               "NUM": 0
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "LOOP": {
+      "block": {
+       "type": "ws_rainbow",
+       "id": "ws_rainbow_43",
+       "inputs": {
+        "STEP": {
+         "block": {
+          "type": "variables_get",
+          "id": "variables_get_42",
+          "fields": {
+           "VAR": {
+            "id": "var_buoc"
+           }
+          }
+         }
+        }
+       },
+       "next": {
+        "block": {
+         "type": "math_change",
+         "id": "math_change_38",
+         "fields": {
+          "VAR": {
+           "id": "var_buoc"
+          }
+         },
+         "inputs": {
+          "DELTA": {
+           "shadow": {
+            "type": "math_number",
+            "id": "s37",
+            "fields": {
+             "NUM": 8
+            }
+           }
+          }
+         },
+         "next": {
+          "block": {
+           "type": "dev_delay_ms",
+           "id": "dev_delay_ms_45",
+           "inputs": {
+            "MS": {
+             "shadow": {
+              "type": "math_number",
+              "id": "s44",
+              "fields": {
+               "NUM": 50
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "variables": [
+   {
+    "name": "buoc",
+    "id": "var_buoc"
+   }
+  ]
+ },
+ "dash": [],
+ "iot": [],
+ "libs": [],
+ "py": "",
+ "manual": false,
+ "settings": {
+  "iot": {}
+ }
+}

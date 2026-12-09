@@ -1,0 +1,14 @@
+{
+ "name": {
+  "vi": "Vòng lặp Serial (Python)",
+  "en": "Serial loop (Python)"
+ },
+ "description": {
+  "vi": "Chương trình Python soạn tay: in một dòng mỗi giây.",
+  "en": "A hand-written Python program that prints a line every second."
+ },
+ "preview": "preview.svg",
+ "project": "project.json",
+ "mode": "p",
+ "requires": []
+}

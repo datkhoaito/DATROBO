@@ -1,0 +1,14 @@
+{
+ "name": {
+  "vi": "Đọc ADC GPIO 34",
+  "en": "Read ADC on GPIO 34"
+ },
+ "description": {
+  "vi": "Đọc giá trị analog ở GPIO 34 rồi in ra mỗi 0,5 giây.",
+  "en": "Read the analog value on GPIO 34 and print it every 0.5 s."
+ },
+ "preview": "preview.svg",
+ "project": "project.json",
+ "mode": "b",
+ "requires": []
+}

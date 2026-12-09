@@ -1,0 +1,16 @@
+{
+ "name": {
+  "vi": "WS2812B: cầu vồng chạy",
+  "en": "WS2812B: moving rainbow"
+ },
+ "description": {
+  "vi": "Hiệu ứng cầu vồng chạy trên dải 8 LED (GPIO 5), dùng biến \"buoc\" để dịch màu.",
+  "en": "A rainbow that moves along 8 LEDs (GPIO 5), using the variable \"buoc\" as the shift."
+ },
+ "preview": "preview.svg",
+ "project": "project.json",
+ "mode": "b",
+ "requires": [
+  "ws2812b"
+ ]
+}

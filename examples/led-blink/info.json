@@ -1,0 +1,14 @@
+{
+ "name": {
+  "vi": "LED nhấp nháy",
+  "en": "Blinking LED"
+ },
+ "description": {
+  "vi": "Bật tắt LED ở GPIO 2 mỗi 0,5 giây. Kiểm tra chân LED thực tế trên board.",
+  "en": "Toggle the LED on GPIO 2 every 0.5 s. Check the real LED pin on your board."
+ },
+ "preview": "preview.svg",
+ "project": "project.json",
+ "mode": "b",
+ "requires": []
+}

@@ -1,0 +1,23 @@
+{
+ "version": 2,
+ "name": "Vòng lặp Serial",
+ "blocks": {
+  "languageVersion": 0,
+  "blocks": [
+   {
+    "type": "esp32_program",
+    "id": "esp32_program_15",
+    "x": 35,
+    "y": 35
+   }
+  ]
+ },
+ "dash": [],
+ "iot": [],
+ "libs": [],
+ "py": "import time\n\nwhile True:\n    print('DAT ROBO dang chay qua BLE')\n    time.sleep(1)\n",
+ "manual": true,
+ "settings": {
+  "iot": {}
+ }
+}

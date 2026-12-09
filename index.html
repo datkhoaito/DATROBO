@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>DAT ROBO</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="DAT ROBO - Lập trình Blockly, Python và điều khiển ESP32">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DAT ROBO">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="./css/style.css">
+</head><body>
+<div id="rotateNotice" role="status" aria-live="polite"><div class="rotateCard"><div class="rotateIcon">↻</div><strong>Vui lòng xoay ngang thiết bị</strong><span>DAT ROBO được tối ưu cho điện thoại và máy tính bảng ở chế độ ngang.</span></div></div>
+<div id="top"><h1>DAT ROBO</h1>
+<div class="pill"><button class="on" id="mB">Khối lệnh</button><button id="mP">Python</button><button id="mD">Điều khiển</button><button id="mI">Dashboard</button><button id="mA">AI Studio</button></div><div id="runControls"><button class="ic" id="bRun" style="background:#0ea5e9;color:#fff" title="Chạy tạm trên ESP32 (không ghi đè)">▶</button><button class="ic" id="bStop" style="background:#ef4444;color:#fff" title="Dừng chương trình">■</button></div>
+<input id="name" value="untitled"><button hidden class="ic" id="bDl">⤓</button><button hidden class="ic" id="bOpen">⤒</button>
+<button class="ic" id="bUndo" title="Hoàn tác" aria-label="Undo">↶</button><button class="ic" id="bRedo" title="Làm lại" aria-label="Redo">↷</button><button class="ic" id="bFull" title="Toàn màn hình" aria-label="Fullscreen">⛶</button><button class="ic" id="bLang" title="Tiếng Việt / English">VI</button><button class="ic" id="bSet" title="Cài đặt">⚙</button><button class="ic" id="bBle" title="Kết nối BLE">ᛒ</button><button class="ic" id="bUsb" title="Kết nối USB" style="font-size:11px">USB</button>
+<input type="file" id="fOpen" accept=".json" hidden></div>
+<div id="main"><div id="cats"></div>
+<div id="blk">
+<div id="pyv"><div class="bar"><b>Mã Python</b><label><input type="checkbox" id="manual"> Sửa tay (ngừng tự cập nhật từ block)</label></div><div id="pyw"><div id="pyn"></div><div id="pyc"><pre id="pyh"></pre><textarea id="py" spellcheck="false"></textarea></div></div></div>
+<div id="ed"><div class="edbar"><b id="edT"></b><button id="edOk">Xong</button></div><div id="edW"></div></div>
+<button id="masT" title="Ẩn/hiện nhân vật">🤖</button>
+<div id="mas"><div id="bub"></div><svg viewBox="0 0 84 92"><line x1="42" y1="6" x2="42" y2="16" stroke="#475569" stroke-width="3"/><circle cx="42" cy="6" r="5" fill="#f97316"/><rect x="10" y="16" width="64" height="48" rx="16" fill="#38bdf8" stroke="#0369a1" stroke-width="3"/><rect x="18" y="26" width="48" height="26" rx="10" fill="#0f172a"/><circle cx="32" cy="37" r="5" fill="#67e8f9"/><circle cx="52" cy="37" r="5" fill="#67e8f9"/><rect class="mouth" x="36" y="45" width="12" height="3" rx="1.5" fill="#67e8f9"/><rect x="22" y="66" width="40" height="22" rx="8" fill="#0ea5e9" stroke="#0369a1" stroke-width="3"/><circle cx="42" cy="77" r="4" fill="#fff"/></svg></div>
+<div id="dash"><div id="dtop"><button class="ic" id="dPlay" title="Chạy / sửa">▶</button><button class="ic" id="dBle" title="Kết nối BLE">ᛒ</button></div>
+<button id="add" title="Thêm thành phần">+</button><div id="pick"></div></div>
+<div id="iot"><div id="itop"><button class="ic" id="iPlay" title="Chạy / sửa">▶</button></div><button id="iadd" title="Thêm widget">+</button><div id="ipick"></div></div>
+<div id="aiStudio">
+ <div class="ai-shell">
+  <div class="ai-top"><div><h2>AI Studio</h2><p>Huấn luyện và chạy AI trực tiếp trên thiết bị · Local-first</p></div><div class="ai-top-actions"><span id="aiDbStatus" class="ai-status">Đang khởi tạo bộ nhớ AI…</span><button id="aiBleConnect" class="ai-button secondary">Kết nối BLE</button></div></div>
+  <div class="ai-subnav"><button class="ai-subtab active" data-ai-tab="vision">Vision AI</button><button class="ai-subtab" data-ai-tab="voice">Voice AI</button><button class="ai-subtab" data-ai-tab="models">Models</button><button class="ai-subtab" data-ai-tab="resources">AI Resource</button></div>
+  <section id="aiPageVision" class="ai-page active">
+   <div class="ai-grid">
+    <div class="ai-card ai-span-all">
+     <div class="ai-card-head"><div><h3>Camera & nhận diện</h3><p>Camera chỉ được bật khi bạn nhấn nút hoặc bật một module.</p></div><span id="aiVisionStatus" class="ai-status">Camera chưa bật</span></div>
+     <div class="ai-cam-grid">
+      <div class="ai-cam-left">
+       <div class="ai-video-wrap" id="aiMiniWrap"><video id="aiVideo" playsinline muted autoplay></video><div class="ai-video-empty">📷<span>Camera Preview</span><button id="aiMiniCamOn" class="ai-button primary" type="button">Bật camera</button></div><button class="ai-torch-btn ai-torch-mini" type="button" title="Bật/tắt đèn flash" aria-pressed="false">🔦</button><i class="ai-flash"></i></div>
+       <div class="ai-actions"><button id="aiCameraToggle" class="ai-button primary" aria-pressed="false">Bật camera</button><select id="aiCameraFacing" class="ai-select" aria-label="Chọn camera"><option value="environment">Camera sau</option><option value="user">Camera trước</option></select></div>
+       <div class="ai-capture-row"><select id="aiClassSelect" class="ai-input" aria-label="Lớp sẽ nhận ảnh"></select><button id="aiCaptureSample" class="ai-button primary" type="button">📸 Chụp ảnh</button></div>
+       <small id="aiCaptureHint" class="ai-help">Chọn lớp rồi bấm Chụp ảnh. Ảnh sẽ vào lớp đang chọn.</small>
+      </div>
+      <div class="ai-cam-right">
+       <div class="ai-metrics"><div><small>Image classifier</small><b id="aiVisionPrediction">—</b></div><div><small>Hand</small><b id="aiHandValue">—</b></div><div><small>Face</small><b id="aiFaceValue">—</b></div><div><small>Brightness</small><b id="aiBrightnessValue">—</b></div></div>
+       <div class="ai-toggle-grid">
+        <label><input type="checkbox" id="aiUseClassifier"> Custom Classifier</label><label><input type="checkbox" id="aiUseHand"> Hand Gesture</label>
+        <label><input type="checkbox" id="aiUseFace"> Face / Eye / Mouth</label><label><input type="checkbox" id="aiUseBrightness"> Brightness</label>
+       </div>
+       <label class="ai-range-label">Độ nghiêm ngặt nhận diện ảnh <b id="aiVisionSensVal">75%</b></label><input type="range" id="aiVisionSens" min="40" max="98" value="75" step="1"><small class="ai-help">Thấp = nhạy hơn (dễ nhận nhầm). Cao = chặt hơn. Dòng trạng thái camera hiện độ giống (sim) và ngưỡng để bạn chỉnh.</small>
+       <label class="ai-bridge"><input type="checkbox" id="aiBridgeToggle"> Gửi sự kiện AI xuống ESP32 qua BLE</label><small id="aiBridgeStatus" class="ai-help">Mặc định tắt. Chỉ gửi khi bạn chủ động bật và đã kết nối BLE.</small>
+      </div>
+     </div>
+    </div>
+    <div class="ai-card ai-span-all">
+     <div class="ai-card-head"><div><h3>Custom Image Classification</h3><p>Tạo lớp, thu thập ảnh và huấn luyện bộ phân loại nhẹ chạy offline.</p></div><span class="ai-tag">Training cục bộ</span></div>
+     <div class="ai-form-row"><input id="aiClassName" class="ai-input" placeholder="Tên lớp, ví dụ: chai_nuoc"><button id="aiAddClass" class="ai-button primary">+ Tạo lớp</button></div>
+     <div id="aiClassList" class="ai-list">Đang tải lớp…</div>
+     <div id="aiVisionGallery"></div>
+     <label class="ai-upload">Tải ảnh từ thiết bị<input type="file" id="aiImageFiles" accept="image/*" multiple></label>
+     <button id="aiTrainVision" class="ai-button primary wide">Training Image Classifier</button>
+     <p id="aiVisionTrainStatus" class="ai-help">Cần ít nhất 2 lớp, mỗi lớp tối thiểu 2 ảnh; khuyến nghị 5–10 ảnh/lớp.</p>
+     <p id="aiVisionTabHint" class="ai-note"></p>
+    </div>
+    <div class="ai-card ai-span-all">
+     <div class="ai-card-head"><div><h3>AI Event Monitor</h3><p>Các sự kiện nhận diện gần nhất. Dùng Event ID để cấu hình block AI trong Blockly.</p></div><button id="aiCopyIds" class="ai-button secondary">Copy Event IDs</button></div>
+     <div id="aiEventLog" class="ai-event-log"><div class="ai-empty">Chưa có sự kiện AI.</div></div>
+    </div>
+   </div>
+  </section>
+  <section id="aiPageVoice" class="ai-page">
+   <div class="ai-grid">
+    <div class="ai-card">
+     <div class="ai-card-head"><div><h3>Voice Command Training</h3><p>Tự thu mẫu tiếng Việt hoặc tiếng Anh cho từng lệnh.</p></div><span class="ai-tag">Fixed commands · Offline</span></div>
+     <div class="ai-form-row"><input id="aiCommandName" class="ai-input" placeholder="Tên lệnh, ví dụ: Bật đèn"><select id="aiCommandLang" class="ai-input small"><option value="vi">Tiếng Việt</option><option value="en">English</option></select><button id="aiAddCommand" class="ai-button primary">+ Tạo lệnh</button></div>
+     <div id="aiCommandList" class="ai-list">Đang tải lệnh…</div>
+     <div class="ai-form-row"><select id="aiCommandSelect" class="ai-input"></select></div>
+     <div class="ai-record-tools"><label for="aiRecordDuration">Thời gian thu</label><select id="aiRecordDuration"><option value="0.5">0,5 giây</option><option value="1">1 giây</option><option value="1.5">1,5 giây</option><option value="2.5" selected>2,5 giây</option><option value="3.5">3,5 giây</option><option value="5">5 giây</option><option value="7">7 giây</option></select><span id="aiRecordCountdown" class="ai-status">Sẵn sàng thu</span></div>
+     <div class="ai-wave-wrap"><canvas id="aiVoiceWaveform" width="720" height="120" aria-label="Sóng âm micro"></canvas></div>
+     <div class="ai-progress-line"><i id="aiRecordProgress"></i></div>
+     <button id="aiRecordSample" class="ai-button primary wide">● Bắt đầu thu âm</button>
+     <div id="aiVoiceSampleList" class="ai-sample-list"><div class="ai-empty">Chưa có mẫu âm thanh.</div></div>
+     <audio id="aiRecordedPreview" class="ai-audio-preview" controls hidden></audio>
+     <p class="ai-help">Sau khi thu xong, bạn có thể nghe lại mẫu vừa thu trước khi training. Hãy nói một lệnh rõ ràng, tránh để khoảng lặng quá dài.</p>
+     <button id="aiTrainVoice" class="ai-button secondary wide">Training Voice Model</button>
+     <p id="aiVoiceStatus" class="ai-help">Mỗi lệnh nên có 5–10 mẫu, nói tự nhiên ở khoảng cách dùng thật. Thu mẫu “Không có lệnh / Background” bằng các từ khác hoặc tiếng ồn thường gặp (tiếng robot, tiếng ho…). Mẫu cũ (webm) vẫn dùng được nhưng nên thu lại để chính xác hơn.</p>
+    </div>
+    <div class="ai-card">
+     <div class="ai-card-head"><div><h3>Voice AI Runtime</h3><p>Nhận diện các lệnh đã huấn luyện, không phải chuyển giọng nói thành văn bản tự do.</p></div></div>
+     <div class="ai-wave-wrap"><canvas id="aiVoiceLiveWave" width="720" height="120" aria-label="Sóng âm micro trực tiếp"></canvas></div>
+     <div class="ai-voice-result"><small>Kết quả gần nhất</small><strong id="aiVoicePrediction">Chưa chạy</strong></div>
+     <label class="ai-range-label">Độ nghiêm ngặt <b id="aiVoiceThresholdVal">75%</b></label><input type="range" id="aiVoiceThreshold" min="40" max="98" value="75" step="1"><small class="ai-help">Thấp = nhạy hơn (dễ nhận nhầm). Cao = chặt hơn (dễ bỏ sót). Sau mỗi lần nói, dòng trạng thái hiện khoảng cách d và ngưỡng để bạn chỉnh.</small>
+     <div class="ai-actions"><button id="aiVoiceStart" class="ai-button primary" aria-pressed="false">Bắt đầu nghe</button></div>
+     <div class="ai-note">Mỗi câu nói được tách tự động (VAD), so khớp bằng MFCC + DTW với mẫu của bạn, ngưỡng từng lệnh tự hiệu chỉnh khi training. Lớp nền “Không có lệnh” không bắt buộc nhưng giúp giảm nhận nhầm. Hãy thu mẫu và dùng cùng một micro, cùng khoảng cách.</div>
+    </div>
+   </div>
+  </section>
+  <section id="aiPageModels" class="ai-page">
+   <div class="ai-grid">
+    <div class="ai-card"><div class="ai-card-head"><div><h3>Models trên thiết bị</h3><p>Model được lưu trong IndexedDB của trình duyệt hiện tại.</p></div><button id="aiRefreshModels" class="ai-button secondary">Làm mới</button></div><div id="aiModelList" class="ai-list">Đang tải model…</div><div class="ai-actions"><button id="aiExportModels" class="ai-button primary">Xuất model JSON</button><label class="ai-upload">Nhập model JSON<input type="file" id="aiImportFile" accept="application/json"></label></div></div>
+    <div class="ai-card"><div class="ai-card-head"><div><h3>Chuẩn bị chạy Offline</h3><p>Vision Hand/Face cần MediaPipe WASM và model dựng sẵn.</p></div><span class="ai-tag">Download một lần</span></div><button id="aiCacheAssets" class="ai-button primary wide">Tải tài nguyên Hand / Face để dùng offline</button><p class="ai-help">Cần Internet ở lần tải đầu tiên. Sau khi tải thành công, tải lại trang để Service Worker kiểm soát tài nguyên. Camera và micro vẫn cần quyền truy cập của trình duyệt.</p><div class="ai-note"><b>Giới hạn bản hiện tại:</b> Image Classification là bộ phân loại đặc trưng ảnh nhẹ (không phải MobileNet/deep learning). Voice AI là bộ phân loại mẫu âm học cố định. Hai phần này chạy cục bộ; Hand/Face dùng MediaPipe sau khi có tài nguyên cục bộ hoặc đã được cache.</div></div>
+   </div>
+  </section>
+  <section id="aiPageResources" class="ai-page">
+   <div class="ai-grid">
+    <div class="ai-card ai-span-all">
+     <div class="ai-card-head"><div><h3>AI Resource Manager</h3><p>Quản lý các tệp cần thiết cho nhận diện bàn tay và khuôn mặt. Trạng thái được kiểm tra trực tiếp trong Cache Storage của trình duyệt này.</p></div><span id="aiResourceOverall" class="ai-tag">Chưa kiểm tra</span></div>
+     <div class="ai-resource-summary"><div><small>Tài nguyên đã lưu</small><b id="aiResourceCount">—</b></div><div><small>Dung lượng đã lưu</small><b id="aiResourceSize">—</b></div><div><small>Tiến trình</small><b id="aiResourceProgress">0%</b></div></div>
+     <div class="ai-actions"><button id="aiResourceDownload" class="ai-button primary">Tải / tiếp tục tải tài nguyên</button><button id="aiResourceCheck" class="ai-button secondary">Kiểm tra lại</button><button id="aiResourceClear" class="ai-button secondary">Xóa cache AI</button></div>
+     <div id="aiResourceList" class="ai-resource-list"><div class="ai-empty">Đang kiểm tra tài nguyên…</div></div>
+     <p id="aiResourceMessage" class="ai-help" role="status" aria-live="polite">Chưa kiểm tra trạng thái lưu trữ.</p>
+     <div class="ai-note"><b>Lưu ý:</b> “Đã lưu cache” xác nhận tệp đã được tải và lưu trong trình duyệt. Chỉ xác nhận “Offline hoạt động” sau khi tải lại trang, ngắt Internet và khởi tạo thành công chức năng Hand / Face. Trình duyệt vẫn có thể xóa dữ liệu lưu trữ khi người dùng xóa dữ liệu trang hoặc hệ thống thiếu dung lượng.</div>
+    </div>
+   </div>
+  </section>
+ </div>
+</div></div>
+</div>
+<div id="conp"><div id="conh" title="Kéo lên/xuống để đổi độ cao"></div><div class="bar"><b>Console</b><input id="cin" style="flex:1;padding:5px;border-radius:5px;border:0" placeholder="Gõ lệnh rồi Enter"><button id="bClr">Xoá</button></div><div id="con"></div></div>
+<footer aria-hidden="true"><span id="st">Chưa kết nối thiết bị</span><span id="saveState">Autosave sẵn sàng</span><span id="cnt"></span></footer>
+<div class="mod" id="dlg"><div class="box"><h3 id="dT"></h3><div id="dB"></div><div class="ra"><button id="dNo">Huỷ</button><button id="dOk">OK</button></div></div></div>
+<div class="menu" id="menu"></div>
+
+<script src="./js/i18n.js"></script>
+<script src="./vendor/blockly/blockly_compressed.js"></script>
+<script src="./vendor/blockly/blocks_compressed.js"></script>
+<script src="./vendor/blockly/python_compressed.js"></script>
+<script src="./vendor/blockly/msg/vi.js"></script>
+<script src="./js/blockly-msg-en.js"></script>
+<script src="./js/core.js"></script>
+<script src="./js/blocks.js"></script>
+<script src="./js/workspace.js"></script>
+<script src="./js/dialogs.js"></script>
+<script src="./js/projects.js"></script>
+<script src="./js/library.js"></script>
+<script src="./js/codegen.js"></script>
+<script src="./js/program.js"></script>
+<script src="./js/examples.js"></script>
+<script src="./js/tutorials.js"></script>
+<script src="./js/menu.js"></script>
+<script src="./js/device.js"></script>
+<script src="./js/repl-flash.js"></script>
+<script src="./js/panel.js"></script>
+<script src="./js/project-file.js"></script>
+<script src="./js/editor.js"></script>
+<script src="./js/iot.js"></script>
+<script src="./js/ui-utils.js"></script>
+<script src="./js/ai-blocks.js"></script>
+<script src="./js/ai-core.js"></script>
+<script src="./js/ai-vision.js"></script>
+<script src="./js/ai-voice.js"></script>
+<script src="./js/ai-assets.js"></script>
+<script src="./js/ai-ui.js"></script>
+<script src="./js/pwa.js"></script>
+</body></html>

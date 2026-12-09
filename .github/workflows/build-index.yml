@@ -1,0 +1,34 @@
+name: Cap nhat danh muc lib va examples
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'lib/**'
+      - 'examples/**'
+
+permissions:
+  contents: write
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sinh lib/index.json va examples/index.json
+        run: |
+          python3 - <<'PY'
+          import json, os
+          for kind in ('lib', 'examples'):
+              items = sorted(d for d in os.listdir(kind)
+                             if os.path.isfile(os.path.join(kind, d, 'info.json')))
+              with open(os.path.join(kind, 'index.json'), 'w', encoding='utf-8') as f:
+                  json.dump({'items': items}, f, indent=1, ensure_ascii=False)
+              print(kind, items)
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add lib/index.json examples/index.json
+          git commit -m "Cap nhat danh muc lib va examples" || echo "Khong co thay doi"
+          git push

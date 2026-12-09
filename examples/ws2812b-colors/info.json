@@ -1,0 +1,16 @@
+{
+ "name": {
+  "vi": "WS2812B: đổi màu",
+  "en": "WS2812B: colour cycle"
+ },
+ "description": {
+  "vi": "Cả dải LED lần lượt đỏ, xanh lá, xanh dương. Dữ liệu LED nối GPIO 5, dải 8 LED.",
+  "en": "The whole strip cycles red, green, blue. Data pin on GPIO 5, 8 LEDs."
+ },
+ "preview": "preview.svg",
+ "project": "project.json",
+ "mode": "b",
+ "requires": [
+  "ws2812b"
+ ]
+}

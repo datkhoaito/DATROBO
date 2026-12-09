@@ -1,0 +1,64 @@
+name: Tai thu vien offline
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Tai thu vien ve thu muc vendor
+        run: |
+          set -euo pipefail
+          W="$GITHUB_WORKSPACE"
+          T="$(mktemp -d)"
+          cd "$T"
+          for spec in blockly@10.4.3 esptool-js@0.5.4 mqtt@5.10.1 @mediapipe/tasks-vision@0.10.14; do
+            name="$(echo "$spec" | sed 's#^@##; s#@.*##; s#/#-#')"
+            mkdir "$name"
+            npm pack "$spec" --silent
+            tar -xzf ./*.tgz -C "$name"
+            rm -f ./*.tgz
+          done
+          rm -rf "$W/vendor"
+          mkdir -p "$W/vendor/blockly/msg" "$W/vendor/mqtt" "$W/vendor/esptool-js" "$W/vendor/mediapipe"
+          B=blockly/package
+          cp $B/blockly_compressed.js $B/blocks_compressed.js $B/python_compressed.js "$W/vendor/blockly/"
+          cp $B/msg/vi.js $B/msg/en.js "$W/vendor/blockly/msg/"
+          cp -r $B/media "$W/vendor/blockly/media"
+          cp mqtt/package/dist/mqtt.min.js "$W/vendor/mqtt/"
+          cp esptool-js/package/bundle.js "$W/vendor/esptool-js/"
+          M=mediapipe-tasks-vision/package
+          cp $M/vision_bundle.mjs "$W/vendor/mediapipe/"
+          cp -r $M/wasm "$W/vendor/mediapipe/wasm"
+          curl -fL -o "$W/vendor/mediapipe/gesture_recognizer.task" https://storage.googleapis.com/mediapipe-tasks/gesture_recognizer/gesture_recognizer.task
+          curl -fL -o "$W/vendor/mediapipe/mobilenet_v3_small.tflite" https://storage.googleapis.com/mediapipe-models/image_embedder/mobilenet_v3_small/float32/1/mobilenet_v3_small.tflite
+          curl -fL -o "$W/vendor/mediapipe/face_landmarker.task" https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task
+          cd "$W"
+          # Danh sach tep service worker se cache san (khong gom MediaPipe vi rat nang)
+          python3 - <<'PY'
+          import json, os
+          out = []
+          for root, _, files in os.walk('vendor'):
+              if root.startswith('vendor/mediapipe'):
+                  continue
+              for f in files:
+                  if f != 'files.json':
+                      out.append('./' + os.path.join(root, f).replace(os.sep, '/'))
+          out.sort()
+          json.dump(out, open('vendor/files.json', 'w'), indent=1)
+          print(len(out), 'files')
+          PY
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vendor
+          git commit -m "Cap nhat thu vien offline (vendor)" || echo "Khong co thay doi"
+          git push

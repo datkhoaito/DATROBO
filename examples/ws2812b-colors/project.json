@@ -1,0 +1,172 @@
+{
+ "version": 2,
+ "name": "WS2812B đổi màu",
+ "blocks": {
+  "languageVersion": 0,
+  "blocks": [
+   {
+    "type": "esp32_program",
+    "id": "esp32_program_34",
+    "x": 35,
+    "y": 35,
+    "inputs": {
+     "SETUP": {
+      "block": {
+       "type": "ws_init",
+       "id": "ws_init_31",
+       "fields": {
+        "PIN": 5,
+        "N": 8
+       },
+       "next": {
+        "block": {
+         "type": "ws_brightness",
+         "id": "ws_brightness_33",
+         "inputs": {
+          "V": {
+           "shadow": {
+            "type": "math_number",
+            "id": "s32",
+            "fields": {
+             "NUM": 30
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "LOOP": {
+      "block": {
+       "type": "ws_fill",
+       "id": "ws_fill_17",
+       "inputs": {
+        "C": {
+         "shadow": {
+          "type": "colour_picker",
+          "id": "s16",
+          "fields": {
+           "COLOUR": "#ff0000"
+          }
+         }
+        }
+       },
+       "next": {
+        "block": {
+         "type": "ws_show",
+         "id": "ws_show_18",
+         "next": {
+          "block": {
+           "type": "esp32_delay",
+           "id": "esp32_delay_20",
+           "inputs": {
+            "SEC": {
+             "shadow": {
+              "type": "math_number",
+              "id": "s19",
+              "fields": {
+               "NUM": 0.5
+              }
+             }
+            }
+           },
+           "next": {
+            "block": {
+             "type": "ws_fill",
+             "id": "ws_fill_22",
+             "inputs": {
+              "C": {
+               "shadow": {
+                "type": "colour_picker",
+                "id": "s21",
+                "fields": {
+                 "COLOUR": "#00ff00"
+                }
+               }
+              }
+             },
+             "next": {
+              "block": {
+               "type": "ws_show",
+               "id": "ws_show_23",
+               "next": {
+                "block": {
+                 "type": "esp32_delay",
+                 "id": "esp32_delay_25",
+                 "inputs": {
+                  "SEC": {
+                   "shadow": {
+                    "type": "math_number",
+                    "id": "s24",
+                    "fields": {
+                     "NUM": 0.5
+                    }
+                   }
+                  }
+                 },
+                 "next": {
+                  "block": {
+                   "type": "ws_fill",
+                   "id": "ws_fill_27",
+                   "inputs": {
+                    "C": {
+                     "shadow": {
+                      "type": "colour_picker",
+                      "id": "s26",
+                      "fields": {
+                       "COLOUR": "#0000ff"
+                      }
+                     }
+                    }
+                   },
+                   "next": {
+                    "block": {
+                     "type": "ws_show",
+                     "id": "ws_show_28",
+                     "next": {
+                      "block": {
+                       "type": "esp32_delay",
+                       "id": "esp32_delay_30",
+                       "inputs": {
+                        "SEC": {
+                         "shadow": {
+                          "type": "math_number",
+                          "id": "s29",
+                          "fields": {
+                           "NUM": 0.5
+                          }
+                         }
+                        }
+                       }
+                      }
+                     }
+                    }
+                   }
+                  }
+                 }
+                }
+               }
+              }
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  ]
+ },
+ "dash": [],
+ "iot": [],
+ "libs": [],
+ "py": "",
+ "manual": false,
+ "settings": {
+  "iot": {}
+ }
+}
