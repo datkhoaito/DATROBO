@@ -2,15 +2,17 @@
  "version": 2,
  "name": "Vòng lặp Serial",
  "blocks": {
-  "languageVersion": 0,
-  "blocks": [
-   {
-    "type": "esp32_program",
-    "id": "esp32_program_15",
-    "x": 35,
-    "y": 35
-   }
-  ]
+  "blocks": {
+   "languageVersion": 0,
+   "blocks": [
+    {
+     "type": "esp32_program",
+     "id": "esp32_program_15",
+     "x": 35,
+     "y": 35
+    }
+   ]
+  }
  },
  "dash": [],
  "iot": [],

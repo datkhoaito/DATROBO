@@ -2,50 +2,52 @@
  "version": 2,
  "name": "Đọc ADC GPIO 34",
  "blocks": {
-  "languageVersion": 0,
-  "blocks": [
-   {
-    "type": "esp32_program",
-    "id": "esp32_program_14",
-    "x": 35,
-    "y": 35,
-    "inputs": {
-     "SETUP": {
-      "block": {
-       "type": "io_config",
-       "id": "io_config_9",
-       "fields": {
-        "PIN": 34,
-        "MODE": "Pin.IN"
+  "blocks": {
+   "languageVersion": 0,
+   "blocks": [
+    {
+     "type": "esp32_program",
+     "id": "esp32_program_14",
+     "x": 35,
+     "y": 35,
+     "inputs": {
+      "SETUP": {
+       "block": {
+        "type": "io_config",
+        "id": "io_config_9",
+        "fields": {
+         "PIN": 34,
+         "MODE": "Pin.IN"
+        }
        }
-      }
-     },
-     "LOOP": {
-      "block": {
-       "type": "serial_println",
-       "id": "serial_println_11",
-       "inputs": {
-        "V": {
-         "block": {
-          "type": "io_adc",
-          "id": "io_adc_10",
-          "fields": {
-           "PIN": 34
+      },
+      "LOOP": {
+       "block": {
+        "type": "serial_println",
+        "id": "serial_println_11",
+        "inputs": {
+         "V": {
+          "block": {
+           "type": "io_adc",
+           "id": "io_adc_10",
+           "fields": {
+            "PIN": 34
+           }
           }
          }
-        }
-       },
-       "next": {
-        "block": {
-         "type": "dev_delay_ms",
-         "id": "dev_delay_ms_13",
-         "inputs": {
-          "MS": {
-           "shadow": {
-            "type": "math_number",
-            "id": "s12",
-            "fields": {
-             "NUM": 500
+        },
+        "next": {
+         "block": {
+          "type": "dev_delay_ms",
+          "id": "dev_delay_ms_13",
+          "inputs": {
+           "MS": {
+            "shadow": {
+             "type": "math_number",
+             "id": "s12",
+             "fields": {
+              "NUM": 500
+             }
             }
            }
           }
@@ -55,8 +57,8 @@
       }
      }
     }
-   }
-  ]
+   ]
+  }
  },
  "dash": [],
  "iot": [],

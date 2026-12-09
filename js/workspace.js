@@ -1,4 +1,4 @@
-const ws=Blockly.inject('blk',{toolbox:TOOLBOX,theme:THEME,renderer:'zelos',media:'./vendor/blockly/media/',
+const ws=Blockly.inject('blk',{toolbox:TOOLBOX,theme:THEME,renderer:'zelos',media:(window.__vendorMissing?'https://cdn.jsdelivr.net/npm/blockly@10.4.3/media/':'./vendor/blockly/media/'),
  grid:{spacing:24,length:3,colour:'#e2e8f0',snap:true},move:{scrollbars:false,drag:true,wheel:true},zoom:{controls:true,wheel:true,minScale:.5,maxScale:2},trashcan:true});
 cur=ws;
 // Xoá block khi kéo thả từ workspace về cột danh mục bên trái.

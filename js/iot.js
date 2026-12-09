@@ -35,7 +35,7 @@ async function iotStart(){iotStop();
 const wa=IW.filter(w=>w.type==='weather'&&w.src==='api');if(wa.length){wa.forEach(wfetch);wpoll=setInterval(()=>wa.forEach(wfetch),600000)}
  const mt=IW.filter(w=>w.src==='mqtt'&&wkeys(w).length),fb=IW.filter(w=>w.src==='fb'&&wkeys(w).length);
  if(mt.length){try{
-  if(!window.mqtt)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='./vendor/mqtt/mqtt.min.js';s.onload=ok;s.onerror=()=>no(new Error(i18t('Không tải được thư viện MQTT')));document.head.appendChild(s)});
+  if(!window.mqtt)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='./vendor/mqtt/mqtt.min.js';s.onload=ok;const __e=()=>{if(!s.__cdn){s.__cdn=1;s.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js'}else no(new Error(i18t('Không tải được thư viện MQTT')))};s.onerror=__e;document.head.appendChild(s)});
   if(!IC.mqttUrl)throw new Error(i18t('Chưa nhập địa chỉ MQTT WebSocket (⚙ → Cấu hình IoT)'));
   mq=mqtt.connect(IC.mqttUrl,{username:IC.mqttUser||undefined,password:IC.mqttPass||undefined});
   mq.on('connect',()=>{$('st').textContent=i18t('MQTT đã kết nối');mt.forEach(w=>wkeys(w).forEach(k=>mq.subscribe(k)))});

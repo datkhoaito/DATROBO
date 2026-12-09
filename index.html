@@ -123,6 +123,11 @@
 
 <script src="./js/i18n.js"></script>
 <script src="./vendor/blockly/blockly_compressed.js"></script>
+<script>/* Nếu thiếu thư mục vendor/ (chưa chạy workflow tải thư viện) thì dùng CDN để app vẫn chạy khi có mạng */
+window.__vendorMissing=!window.Blockly;
+if(window.__vendorMissing){var __B='https://cdn.jsdelivr.net/npm/blockly@10.4.3/';
+ ['blockly_compressed.js','blocks_compressed.js','python_compressed.js','msg/vi.js'].forEach(function(f){document.write('<script src="'+__B+f+'" crossorigin="anonymous"><\/script>')})}
+</script>
 <script src="./vendor/blockly/blocks_compressed.js"></script>
 <script src="./vendor/blockly/python_compressed.js"></script>
 <script src="./vendor/blockly/msg/vi.js"></script>

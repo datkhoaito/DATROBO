@@ -185,7 +185,7 @@ function openFw(){const d=document.createElement('div');
  const msg=document.createElement('div');msg.className='er';msg.style.color='#475569';d.append(c,f,l,pr,msg);
  modal(i18t('Nạp firmware MicroPython'),d,()=>{if(!f.files[0]){msg.textContent=i18t('Hãy chọn file .bin');return false}
   (async()=>{try{if(via==='usb')await usbClose();msg.style.color='#475569';msg.textContent=i18t('Chọn cổng COM của ESP32...');
-   const{ESPLoader,Transport}=await import('./vendor/esptool-js/bundle.js');
+   const{ESPLoader,Transport}=await import('./vendor/esptool-js/bundle.js').catch(()=>import('https://cdn.jsdelivr.net/npm/esptool-js@0.5.4/bundle.js'));
    const tr=new Transport(await navigator.serial.requestPort(),true);
    const ld=new ESPLoader({transport:tr,baudrate:460800,romBaudrate:115200,terminal:{clean(){},writeLine:t=>log(t+'\n'),write:t=>log(t)}});
    msg.textContent=i18t('Đang kết nối chip...');await ld.main();

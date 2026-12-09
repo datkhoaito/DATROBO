@@ -11,7 +11,7 @@ const APP_FILES = ["./css/style.css", "./js/i18n.js", "./js/blockly-msg-en.js", 
 const SHELL_REQUIRED = ['./index.html', './manifest.webmanifest', ...APP_FILES];
 const SHELL_OPTIONAL = ['./icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 // Thư viện đóng gói sẵn trong ./vendor (Blockly, MQTT, esptool-js). Danh sách tệp nằm trong vendor/files.json
-// (do workflow "Tải thư viện offline" sinh ra). Thiếu tệp nào thì lần cài này thất bại và bản cũ vẫn chạy.
+// (do workflow "Tải thư viện offline" sinh ra). Thiếu vendor/ thì app vẫn chạy bằng CDN khi có mạng.
 const VENDOR_LIST = './vendor/files.json';
 const CDN_HOSTS = ['cdn.jsdelivr.net'];
 const isAiAsset = u => u.host === 'storage.googleapis.com' ||
@@ -22,8 +22,11 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     await cache.addAll(SHELL_REQUIRED.map(u => new Request(u, { cache: 'reload' })));
-    const list = await (await fetch(VENDOR_LIST, { cache: 'reload' })).json();
-    await cache.addAll(list.map(u => new Request(u, { cache: 'reload' })));
+    // vendor/ là tuỳ chọn: thiếu (chưa chạy workflow) thì app vẫn cài, dùng CDN khi có mạng và tự cache CDN lúc chạy.
+    try {
+      const list = await (await fetch(VENDOR_LIST, { cache: 'reload' })).json();
+      await cache.addAll(list.map(u => new Request(u, { cache: 'reload' })));
+    } catch (e) { /* offline hoàn toàn cần vendor/ đầy đủ */ }
     // Thư viện (lib/) và ví dụ (examples/): đọc index.json rồi cache từng mục để dùng offline. Lỗi một mục không làm hỏng lần cài.
     await Promise.allSettled(['lib', 'examples'].map(async kind => {
       const base = './' + kind + '/';
