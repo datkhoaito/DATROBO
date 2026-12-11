@@ -1,18 +1,20 @@
 {
  "items": [
-  "led-blink",
   "adc-read",
-  "serial-loop",
-  "sr04-oled",
-  "tm1637-count",
-  "ws2812b-colors",
-  "ws2812b-rainbow",
   "datalog-dht",
+  "dht-lcd",
   "espnow-recv",
   "espnow-send",
   "iot-mqtt",
+  "led-blink",
+  "max7219-scroll",
   "mpu-tilt",
   "pid-demo",
-  "stepper-demo"
+  "serial-loop",
+  "sr04-oled",
+  "stepper-demo",
+  "tm1637-count",
+  "ws2812b-colors",
+  "ws2812b-rainbow"
  ]
 }
