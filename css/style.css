@@ -178,7 +178,8 @@ body.app-dark{--app-bg:#0f172a;--app-panel:#1e293b;--app-text:#e2e8f0}body.app-d
 body.app-dark #aiStudio{background:#0f172a;color:#e2e8f0}body.app-dark .ai-card{background:#1e293b;border-color:#334155}body.app-dark .ai-card h3,body.app-dark .ai-top h2{color:#f8fafc}body.app-dark .ai-card p,body.app-dark .ai-help,body.app-dark .ai-status,body.app-dark .ai-class-row span,body.app-dark .ai-model-row span{color:#cbd5e1}body.app-dark .ai-input{background:#0f172a;color:#e2e8f0;border-color:#475569}body.app-dark .ai-metrics>div,body.app-dark .ai-note{background:#0f172a;border-color:#334155;color:#cbd5e1}body.app-dark .ai-toggle-grid label,body.app-dark .ai-bridge{color:#e2e8f0}body.app-dark .ai-bridge{background:#312e81}body.app-dark .ai-class-row,body.app-dark .ai-model-row{border-color:#334155}body.app-dark .ai-subtab.active{background:#1e293b;color:#c4b5fd}body.app-dark .ai-subnav{border-color:#334155}body.app-dark .ai-voice-result{background:#312e81;border-color:#4c1d95}body.app-dark .ai-voice-result strong{color:#ede9fe}
 
 /* ===== Danh mục thư viện / ví dụ ===== */
-.cat-wrap{width:min(620px,84vw);max-height:62vh;overflow:auto}
+.box:has(.cat-wrap){width:min(840px,94vw)}
+.cat-wrap{width:100%;max-height:calc(100dvh - 150px);overflow-y:auto;overflow-x:hidden;box-sizing:border-box}
 .cat-wrap h4{margin:10px 0 6px}
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .cat-card{border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--app-panel,#fff);color:var(--app-text,#1e293b)}
@@ -194,3 +195,5 @@ body.app-dark #aiStudio{background:#0f172a;color:#e2e8f0}body.app-dark .ai-card{
 .cat-badges{display:flex;gap:4px;flex-wrap:wrap}
 .cat-lv,.cat-gr{font-size:10px;font-weight:700;border-radius:999px;padding:2px 7px;background:#e2e8f0;color:#334155}
 .cat-lv.lv1{background:#dcfce7;color:#166534}.cat-lv.lv2{background:#ede9fe;color:#5b21b6}
+@media (max-height:480px){.cat-card img{aspect-ratio:21/9}.cat-chips{margin-bottom:6px}}
+@media (max-width:480px){.cat-grid{grid-template-columns:repeat(2,1fr)}}
